@@ -1,0 +1,530 @@
+<div class="settings-container">
+    <!-- Сообщение об успешном сохранении -->
+    @if (showSuccessMessage()) {
+      <div class="success-message" @fadeInOut>
+        <i class="success-icon">✓</i>
+        Настройки успешно сохранены!
+      </div>
+    }
+  
+    <div class="settings-layout">
+      <!-- Боковая панель навигации -->
+      <nav class="settings-nav">
+        <div class="nav-header">
+          <h2><i class="nav-icon">📋</i> Разделы</h2>
+        </div>
+        
+        <ul class="nav-list">
+          <li>
+            <button 
+              class="nav-item" 
+              [class.active]="activeSection() === 'general'"
+              (click)="setActiveSection('general')">
+              <i class="nav-item-icon">⚙️</i>
+              Общие настройки
+              @if (hasChanges() && activeSection() !== 'general') {
+                <span class="change-indicator" title="Есть несохраненные изменения">•</span>
+              }
+            </button>
+          </li>
+          
+          <li>
+            <button 
+              class="nav-item" 
+              [class.active]="activeSection() === 'theme'"
+              (click)="setActiveSection('theme')">
+              <i class="nav-item-icon">🎨</i>
+              Внешний вид
+              @if (hasChanges() && activeSection() !== 'theme') {
+                <span class="change-indicator" title="Есть несохраненные изменения">•</span>
+              }
+            </button>
+          </li>
+          
+          <li>
+            <button 
+              class="nav-item" 
+              [class.active]="activeSection() === 'notifications'"
+              (click)="setActiveSection('notifications')">
+              <i class="nav-item-icon">🔔</i>
+              Уведомления
+              @if (hasChanges() && activeSection() !== 'notifications') {
+                <span class="change-indicator" title="Есть несохраненные изменения">•</span>
+              }
+            </button>
+          </li>
+          
+          <li>
+            <button 
+              class="nav-item" 
+              [class.active]="activeSection() === 'security'"
+              (click)="setActiveSection('security')">
+              <i class="nav-item-icon">🔒</i>
+              Безопасность
+              @if (hasChanges() && activeSection() !== 'security') {
+                <span class="change-indicator" title="Есть несохраненные изменения">•</span>
+              }
+            </button>
+          </li>
+        </ul>
+  
+        <div class="nav-footer">
+          <button 
+            class="action-button reset-button" 
+            (click)="resetSettings()"
+            [disabled]="isSaving()">
+            <i class="button-icon">↺</i> Сбросить всё
+          </button>
+        </div>
+      </nav>
+  
+      <!-- Основная область с настройками -->
+      <div class="settings-content">
+        <!-- Заголовок раздела -->
+        <div class="section-header">
+          @switch (activeSection()) {
+            @case ('general') {
+              <h2><i class="section-icon">⚙️</i> Общие настройки</h2>
+              <p class="section-description">Настройки языка, времени и базовых параметров приложения</p>
+            }
+            @case ('theme') {
+              <h2><i class="section-icon">🎨</i> Внешний вид</h2>
+              <p class="section-description">Настройте тему, цвета и отображение интерфейса</p>
+            }
+            @case ('notifications') {
+              <h2><i class="section-icon">🔔</i> Уведомления</h2>
+              <p class="section-description">Управление уведомлениями и оповещениями</p>
+            }
+            @case ('security') {
+              <h2><i class="section-icon">🔒</i> Безопасность</h2>
+              <p class="section-description">Настройки безопасности и конфиденциальности</p>
+            }
+          }
+        </div>
+  
+        <!-- Содержимое раздела настроек -->
+        <div class="settings-form">
+          <!-- Общие настройки -->
+          @if (activeSection() === 'general') {
+            <div class="settings-group" @fadeSlide>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="language">Язык интерфейса</label>
+                  <select 
+                    id="language" 
+                    [(ngModel)]="generalSettings.language"
+                    (change)="onSettingChange()"
+                    class="form-select">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="de">Deutsch</option>
+                    <option value="fr">Français</option>
+                  </select>
+                </div>
+  
+                <div class="form-group">
+                  <label for="timezone">Часовой пояс</label>
+                  <select 
+                    id="timezone" 
+                    [(ngModel)]="generalSettings.timezone"
+                    (change)="onSettingChange()"
+                    class="form-select">
+                    <option value="Europe/Moscow">Москва (UTC+3)</option>
+                    <option value="Europe/London">Лондон (UTC+0)</option>
+                    <option value="America/New_York">Нью-Йорк (UTC-5)</option>
+                    <option value="Asia/Tokyo">Токио (UTC+9)</option>
+                  </select>
+                </div>
+              </div>
+  
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dateFormat">Формат даты</label>
+                  <select 
+                    id="dateFormat" 
+                    [(ngModel)]="generalSettings.dateFormat"
+                    (change)="onSettingChange()"
+                    class="form-select">
+                    <option value="DD.MM.YYYY">DD.MM.YYYY</option>
+                    <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                    <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                  </select>
+                </div>
+              </div>
+  
+              <div class="settings-toggles">
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="generalSettings.autoSave"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Автосохранение</span>
+                  <span class="toggle-description">Автоматически сохранять изменения</span>
+                </label>
+  
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="generalSettings.animations"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Анимации</span>
+                  <span class="toggle-description">Плавные переходы и анимации</span>
+                </label>
+              </div>
+            </div>
+          }
+  
+          <!-- Настройки темы -->
+          @if (activeSection() === 'theme') {
+            <div class="settings-group" @fadeSlide>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="themeMode">Тема оформления</label>
+                  <div class="theme-options">
+                    <label class="theme-option">
+                      <input 
+                        type="radio" 
+                        name="themeMode" 
+                        [(ngModel)]="themeSettings.mode"
+                        (change)="onSettingChange()"
+                        value="light">
+                      <span class="theme-option-content">
+                        <i class="theme-icon">☀️</i>
+                        <span class="theme-label">Светлая</span>
+                      </span>
+                    </label>
+  
+                    <label class="theme-option">
+                      <input 
+                        type="radio" 
+                        name="themeMode" 
+                        [(ngModel)]="themeSettings.mode"
+                        (change)="onSettingChange()"
+                        value="dark">
+                      <span class="theme-option-content">
+                        <i class="theme-icon">🌙</i>
+                        <span class="theme-label">Тёмная</span>
+                      </span>
+                    </label>
+  
+                    <label class="theme-option">
+                      <input 
+                        type="radio" 
+                        name="themeMode" 
+                        [(ngModel)]="themeSettings.mode"
+                        (change)="onSettingChange()"
+                        value="auto">
+                      <span class="theme-option-content">
+                        <i class="theme-icon">🔄</i>
+                        <span class="theme-label">Авто</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="primaryColor">Основной цвет</label>
+                  <div class="color-picker">
+                    <input 
+                      type="color" 
+                      id="primaryColor"
+                      [(ngModel)]="themeSettings.primaryColor"
+                      (change)="onSettingChange()"
+                      class="color-input">
+                    <span class="color-value">{{ themeSettings.primaryColor }}</span>
+                  </div>
+                </div>
+  
+                <div class="form-group">
+                  <label for="fontSize">Размер шрифта: {{ themeSettings.fontSize }}px</label>
+                  <input 
+                    type="range" 
+                    id="fontSize"
+                    [(ngModel)]="themeSettings.fontSize"
+                    (input)="onSettingChange()"
+                    min="12" 
+                    max="24" 
+                    step="1"
+                    class="form-range">
+                </div>
+              </div>
+  
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="borderRadius">Скругление углов: {{ themeSettings.borderRadius }}px</label>
+                  <input 
+                    type="range" 
+                    id="borderRadius"
+                    [(ngModel)]="themeSettings.borderRadius"
+                    (input)="onSettingChange()"
+                    min="0" 
+                    max="20" 
+                    step="1"
+                    class="form-range">
+                </div>
+              </div>
+  
+              <div class="settings-toggles">
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="themeSettings.compactMode"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Компактный режим</span>
+                  <span class="toggle-description">Уменьшить отступы и размеры элементов</span>
+                </label>
+              </div>
+            </div>
+          }
+  
+          <!-- Настройки уведомлений -->
+          @if (activeSection() === 'notifications') {
+            <div class="settings-group" @fadeSlide>
+              <div class="settings-toggles">
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="notificationSettings.emailNotifications"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Email уведомления</span>
+                  <span class="toggle-description">Получать уведомления на email</span>
+                </label>
+  
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="notificationSettings.pushNotifications"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Push-уведомления</span>
+                  <span class="toggle-description">Уведомления в браузере</span>
+                </label>
+  
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="notificationSettings.soundEnabled"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Звуковые оповещения</span>
+                  <span class="toggle-description">Воспроизводить звук при уведомлениях</span>
+                </label>
+  
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="notificationSettings.marketingEmails"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Маркетинговые рассылки</span>
+                  <span class="toggle-description">Получать рекламные и новостные письма</span>
+                </label>
+              </div>
+  
+              <div class="form-group">
+                <label for="notificationFrequency">Частота уведомлений</label>
+                <select 
+                  id="notificationFrequency" 
+                  [(ngModel)]="notificationSettings.notificationFrequency"
+                  (change)="onSettingChange()"
+                  class="form-select">
+                  <option value="immediate">Мгновенно</option>
+                  <option value="daily">Ежедневный дайджест</option>
+                  <option value="weekly">Еженедельный дайджест</option>
+                </select>
+              </div>
+            </div>
+          }
+  
+          <!-- Настройки безопасности -->
+          @if (activeSection() === 'security') {
+            <div class="settings-group" @fadeSlide>
+              <div class="settings-toggles">
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="securitySettings.twoFactorAuth"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Двухфакторная аутентификация</span>
+                  <span class="toggle-description">Дополнительная защита аккаунта</span>
+                </label>
+  
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="securitySettings.showLastLogin"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Показывать последний вход</span>
+                  <span class="toggle-description">Отображать информацию о последнем входе в систему</span>
+                </label>
+  
+                <label class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="securitySettings.privacyMode"
+                    (change)="onSettingChange()">
+                  <span class="toggle-slider"></span>
+                  <span class="toggle-label">Режим конфиденциальности</span>
+                  <span class="toggle-description">Скрывать личную информацию от других пользователей</span>
+                </label>
+              </div>
+  
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="autoLogout">Автоматический выход: {{ securitySettings.autoLogout }} мин.</label>
+                  <input 
+                    type="range" 
+                    id="autoLogout"
+                    [(ngModel)]="securitySettings.autoLogout"
+                    (input)="onSettingChange()"
+                    min="5" 
+                    max="120" 
+                    step="5"
+                    class="form-range">
+                </div>
+  
+                <div class="form-group">
+                  <label for="passwordChangeReminder">Напоминание о смене пароля: {{ securitySettings.passwordChangeReminder }} дней</label>
+                  <input 
+                    type="range" 
+                    id="passwordChangeReminder"
+                    [(ngModel)]="securitySettings.passwordChangeReminder"
+                    (input)="onSettingChange()"
+                    min="30" 
+                    max="180" 
+                    step="30"
+                    class="form-range">
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+  
+        <!-- Панель действий -->
+        @if (hasChanges()) {
+          <div class="action-panel" @slideUp>
+            <div class="action-panel-content">
+              <span class="changes-text">
+                <i class="changes-icon">💾</i> Есть несохранённые изменения
+              </span>
+              <div class="action-buttons">
+                <button 
+                  class="action-button secondary-button" 
+                  (click)="cancelChanges()"
+                  [disabled]="isSaving()">
+                  Отменить
+                </button>
+                <button 
+                  class="action-button primary-button" 
+                  (click)="saveSettings()"
+                  [disabled]="isSaving()">
+                  @if (isSaving()) {
+                    <span class="loading-spinner"></span>
+                    Сохранение...
+                  } @else {
+                    Сохранить изменения
+                  }
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+  
+      <!-- Панель предпросмотра -->
+      <div class="preview-panel" [style]="previewTheme()">
+        <div class="preview-header">
+          <h3><i class="preview-icon">👁️</i> Предпросмотр</h3>
+          <p class="preview-subtitle">Изменения отображаются в реальном времени</p>
+        </div>
+  
+        <div class="preview-content">
+          <!-- Имитация интерфейса приложения -->
+          <div class="preview-app">
+            <div class="preview-app-header">
+              <div class="preview-app-logo">
+                <i class="logo-icon">⚡</i>
+                <span class="logo-text">App</span>
+              </div>
+              <div class="preview-app-nav">
+                <button class="preview-nav-button active">Главная</button>
+                <button class="preview-nav-button">Профиль</button>
+                <button class="preview-nav-button">Настройки</button>
+                <button class="preview-nav-button">Помощь</button>
+              </div>
+              <div class="preview-app-user">
+                <i class="user-icon">👤</i>
+              </div>
+            </div>
+  
+            <div class="preview-app-content">
+              <div class="preview-card">
+                <h4 class="preview-card-title">Пример карточки</h4>
+                <p class="preview-card-text">Это пример того, как будут выглядеть элементы интерфейса с текущими настройками темы.</p>
+                <div class="preview-card-actions">
+                  <button class="preview-button primary">Основная кнопка</button>
+                  <button class="preview-button secondary">Вторичная кнопка</button>
+                </div>
+              </div>
+  
+              <div class="preview-form-example">
+                <h4 class="preview-form-title">Пример формы</h4>
+                <div class="preview-form-group">
+                  <label class="preview-label">Поле ввода</label>
+                  <input type="text" class="preview-input" placeholder="Введите текст...">
+                </div>
+                <div class="preview-form-group">
+                  <label class="preview-label">Выпадающий список</label>
+                  <select class="preview-select">
+                    <option>Вариант 1</option>
+                    <option>Вариант 2</option>
+                    <option>Вариант 3</option>
+                  </select>
+                </div>
+                <label class="preview-checkbox">
+                  <input type="checkbox">
+                  <span class="preview-checkbox-label">Пример чекбокса</span>
+                </label>
+              </div>
+  
+              <div class="preview-data">
+                <h4 class="preview-data-title">Пример данных</h4>
+                <div class="preview-data-item">
+                  <span class="data-label">Текущая тема:</span>
+                  <span class="data-value">{{ themeSettings.mode === 'light' ? 'Светлая' : themeSettings.mode === 'dark' ? 'Тёмная' : 'Авто' }}</span>
+                </div>
+                <div class="preview-data-item">
+                  <span class="data-label">Основной цвет:</span>
+                  <span class="data-value">{{ themeSettings.primaryColor }}</span>
+                </div>
+                <div class="preview-data-item">
+                  <span class="data-label">Размер шрифта:</span>
+                  <span class="data-value">{{ themeSettings.fontSize }}px</span>
+                </div>
+              </div>
+            </div>
+  
+            <div class="preview-app-footer">
+              <span class="preview-footer-text">Это предпросмотр интерфейса</span>
+            </div>
+          </div>
+        </div>
+  
+        <div class="preview-info">
+          <div class="preview-info-item">
+            <i class="info-icon">ℹ️</i>
+            <span>Все изменения в настройках сразу отображаются в предпросмотре</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

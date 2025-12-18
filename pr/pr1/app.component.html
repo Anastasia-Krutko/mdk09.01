@@ -1,0 +1,80 @@
+<div class="app-container">
+    <header class="app-header">
+      <h1>Angular Counter Component</h1>
+      <p class="subtitle">Вариант 15 - Компонент счетчика</p>
+    </header>
+    
+    <main class="app-main">
+      <div class="demo-section">
+        <h2>Демонстрация счетчика</h2>
+        <p class="demo-description">
+          Используйте кнопки, поле ввода или клавиши со стрелками для изменения значения.
+          Значение ограничено минимальным и максимальным пределами.
+        </p>
+        
+        <!-- Основной компонент счетчика -->
+        <app-counter 
+          [initialValue]="5"
+          [minValue]="-10"
+          [maxValue]="20"
+          [step]="1"
+          (valueChange)="onValueChange($event)">
+        </app-counter>
+      </div>
+      
+      <div class="examples-section">
+        <h2>Примеры счетчиков с разными настройками</h2>
+        
+        <div class="counters-grid">
+          <!-- Счетчик с отрицательными значениями -->
+          <div class="counter-example">
+            <h3>Отрицательный диапазон</h3>
+            <app-counter 
+              [initialValue]="-5"
+              [minValue]="-20"
+              [maxValue]="0"
+              [step]="2">
+            </app-counter>
+          </div>
+          
+          <!-- Счетчик с большим шагом -->
+          <div class="counter-example">
+            <h3>Большой шаг</h3>
+            <app-counter 
+              [initialValue]="0"
+              [minValue]="0"
+              [maxValue]="100"
+              [step]="10">
+            </app-counter>
+          </div>
+          
+          <!-- Счетчик с маленьким диапазоном -->
+          <div class="counter-example">
+            <h3>Ограниченный диапазон</h3>
+            <app-counter 
+              [initialValue]="3"
+              [minValue]="1"
+              [maxValue]="5"
+              [step]="1">
+            </app-counter>
+          </div>
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <h2>Инструкция по использованию</h2>
+        <ul>
+          <li><strong>Кнопки "+" и "-"</strong> - изменение значения с заданным шагом</li>
+          <li><strong>Поле ввода</strong> - прямое введение значения</li>
+          <li><strong>Минимальное и максимальное значение</strong> - ограничивают диапазон счетчика</li>
+          <li><strong>Анимация</strong> - визуальная обратная связь при изменении значения</li>
+          <li><strong>Валидация</strong> - проверка вводимых значений на корректность</li>
+        </ul>
+      </div>
+    </main>
+    
+    <footer class="app-footer">
+      <p>Проект выполнен в рамках задания по Angular. Вариант 15.</p>
+      <p>Студентка 3 курса, Frontend Developer</p>
+    </footer>
+  </div>

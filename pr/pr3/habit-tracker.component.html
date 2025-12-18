@@ -1,0 +1,175 @@
+<div class="tracker-container">
+    <!-- Статистика -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalHabits() }}</div>
+          <div class="stat-label">Привычек</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalCompleted() }}</div>
+          <div class="stat-label">Выполнено</div>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-info">
+          <div class="stat-value">{{ averageProgress() }}%</div>
+          <div class="stat-label">Прогресс</div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- График прогресса -->
+    <div class="chart-section">
+      <h3>📈 Визуализация прогресса</h3>
+      <div class="chart-container">
+        <canvas id="progressChart"></canvas>
+      </div>
+    </div>
+  
+    <!-- Управление -->
+    <div class="controls">
+      <button class="btn btn-primary" (click)="showAddForm.set(true)">
+        ➕ Добавить привычку
+      </button>
+      
+      <button class="btn btn-secondary" (click)="requestNotificationPermission()">
+        🔔 Уведомления
+      </button>
+      
+      <button class="btn btn-secondary" (click)="exportData()">
+        📤 Экспорт
+      </button>
+      
+      <label class="btn btn-secondary">
+        📥 Импорт
+        <input 
+          type="file" 
+          accept=".json" 
+          (change)="importData($event)"
+          style="display: none;">
+      </label>
+      
+      <button class="btn btn-danger" (click)="resetAllData()">
+        🗑️ Очистить всё
+      </button>
+    </div>
+  
+    <!-- Форма добавления -->
+    @if (showAddForm()) {
+      <div class="add-form">
+        <h3>➕ Новая привычка</h3>
+        
+        <div class="form-group">
+          <input 
+            type="text" 
+            [(ngModel)]="newHabitName"
+            placeholder="Название привычки"
+            class="form-input"
+            (keyup.enter)="addHabit()">
+        </div>
+        
+        <div class="form-group">
+          <textarea 
+            [(ngModel)]="newHabitDesc"
+            placeholder="Описание (необязательно)"
+            class="form-textarea"
+            rows="2"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Цель: {{ newHabitTarget() }} дней</label>
+          <input 
+            type="range" 
+            [(ngModel)]="newHabitTarget"
+            min="7" 
+            max="90" 
+            step="1"
+            class="form-range">
+        </div>
+        
+        <div class="form-actions">
+          <button class="btn btn-secondary" (click)="showAddForm.set(false)">
+            Отмена
+          </button>
+          <button class="btn btn-primary" (click)="addHabit()" [disabled]="!newHabitName().trim()">
+            Сохранить
+          </button>
+        </div>
+      </div>
+    }
+  
+    <!-- Список привычек -->
+    <div class="habits-list">
+      <h3>🎯 Мои привычки</h3>
+      
+      @if (habits().length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">📝</div>
+          <p>У вас пока нет привычек</p>
+          <button class="btn btn-primary" (click)="showAddForm.set(true)">
+            Добавить первую привычку
+          </button>
+        </div>
+      } @else {
+        @for (habit of habits(); track habit.id) {
+          <div class="habit-card">
+            <div class="habit-header">
+              <div class="habit-title">
+                <div class="habit-color" [style.background-color]="habit.color"></div>
+                <h4>{{ habit.name }}</h4>
+              </div>
+              <div class="habit-actions">
+                <button class="btn-icon" (click)="completeHabit(habit)" title="Отметить выполненной">
+                  ✅
+                </button>
+                <button class="btn-icon" (click)="resetHabit(habit)" title="Сбросить прогресс">
+                  🔄
+                </button>
+                <button class="btn-icon btn-danger" (click)="deleteHabit(habit.id)" title="Удалить">
+                  🗑️
+                </button>
+              </div>
+            </div>
+            
+            @if (habit.description) {
+              <p class="habit-desc">{{ habit.description }}</p>
+            }
+            
+            <div class="habit-progress">
+              <div class="progress-info">
+                <span>Прогресс: {{ habit.completed }}/{{ habit.target }} дней</span>
+                <span class="streak">🔥 Серия: {{ habit.streak }} дней</span>
+              </div>
+              
+              <div class="progress-bar">
+                <div 
+                  class="progress-fill" 
+                  [style.width.%]="getProgressPercent(habit)"
+                  [style.background-color]="getProgressColor(getProgressPercent(habit))">
+                </div>
+              </div>
+              
+              <div class="progress-percent">
+                {{ getProgressPercent(habit) }}%
+              </div>
+            </div>
+            
+            <div class="habit-meta">
+              <span class="meta-item">📅 Создана: {{ habit.createdAt | date:'dd.MM.yyyy' }}</span>
+              @if (habit.reminderTime) {
+                <span class="meta-item">⏰ Напоминание: {{ habit.reminderTime }}</span>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+  </div>

@@ -1,0 +1,66 @@
+<div class="counter-container">
+  <h2 class="counter-title">Счетчик</h2>
+  
+  <div class="counter-display">
+    <!-- Отображение текущего значения с анимацией -->
+    <div 
+      class="counter-value" 
+      [@valueChange]="animationState"
+      [class.at-limit]="value === minValue || value === maxValue">
+      {{ value }}
+    </div>
+    
+    <!-- Отображение границ -->
+    <div class="counter-limits">
+      <span class="limit min-limit">Min: {{ minValue }}</span>
+      <span class="limit max-limit">Max: {{ maxValue }}</span>
+    </div>
+  </div>
+  
+  <!-- Кнопки управления -->
+  <div class="counter-controls">
+    <button 
+      class="control-button decrement-button" 
+      (click)="decrement()"
+      [disabled]="value === minValue"
+      aria-label="Уменьшить значение">
+      <span class="button-icon">−</span>
+    </button>
+    
+    <button 
+      class="control-button increment-button" 
+      (click)="increment()"
+      [disabled]="value === maxValue"
+      aria-label="Увеличить значение">
+      <span class="button-icon">+</span>
+    </button>
+  </div>
+  
+  <!-- Поле ввода значения -->
+  <div class="counter-input">
+    <label for="counterInput" class="input-label">Прямой ввод значения:</label>
+    <input 
+      id="counterInput"
+      type="text" 
+      class="input-field"
+      [formControl]="inputControl"
+      (keypress)="onInputKeyPress($event)"
+      [class.invalid]="inputControl.invalid && inputControl.touched"
+      aria-describedby="inputError">
+    
+    <!-- Отображение ошибок валидации -->
+    <div 
+      id="inputError"
+      class="error-message" 
+      *ngIf="inputControl.invalid && inputControl.touched">
+      {{ getErrorMessage() }}
+    </div>
+  </div>
+  
+  <!-- Информация о текущих настройках -->
+  <div class="counter-info">
+    <p>Текущее значение: <strong>{{ value }}</strong></p>
+    <p>Шаг изменения: <strong>{{ step }}</strong></p>
+    <p>Диапазон: <strong>{{ minValue }} ... {{ maxValue }}</strong></p>
+  </div>
+</div>

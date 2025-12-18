@@ -1,0 +1,198 @@
+.counter-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .counter-title {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  }
+  
+  .counter-display {
+    margin-bottom: 2rem;
+  }
+  
+  .counter-value {
+    font-size: 4rem;
+    font-weight: bold;
+    color: #3498db;
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: inline-block;
+    min-width: 120px;
+  }
+  
+  .counter-value.at-limit {
+    color: #e74c3c;
+    background-color: #ffeaea;
+  }
+  
+  .counter-limits {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+  }
+  
+  .limit {
+    padding: 0.3rem 0.8rem;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+  }
+  
+  .min-limit {
+    color: #e74c3c;
+  }
+  
+  .max-limit {
+    color: #27ae60;
+  }
+  
+  .counter-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .control-button {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .control-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .control-button:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .control-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .decrement-button {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    color: white;
+  }
+  
+  .decrement-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #ff6b6b, #e74c3c);
+  }
+  
+  .increment-button {
+    background: linear-gradient(145deg, #27ae60, #219653);
+    color: white;
+  }
+  
+  .increment-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #2ecc71, #27ae60);
+  }
+  
+  .button-icon {
+    line-height: 1;
+  }
+  
+  .counter-input {
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+  
+  .input-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-weight: 500;
+  }
+  
+  .input-field {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1.1rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+  }
+  
+  .input-field:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+  }
+  
+  .input-field.invalid {
+    border-color: #e74c3c;
+    background-color: #ffeaea;
+  }
+  
+  .error-message {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    min-height: 1.2rem;
+  }
+  
+  .counter-info {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1.5rem;
+    text-align: left;
+  }
+  
+  .counter-info p {
+    margin: 0.5rem 0;
+    color: #2c3e50;
+  }
+  
+  .counter-info strong {
+    color: #3498db;
+  }
+  
+  /* Адаптивность */
+  @media (max-width: 480px) {
+    .counter-container {
+      padding: 1.5rem;
+      margin: 1rem;
+    }
+    
+    .counter-value {
+      font-size: 3rem;
+      min-width: 100px;
+    }
+    
+    .control-button {
+      width: 50px;
+      height: 50px;
+      font-size: 1.8rem;
+    }
+  }

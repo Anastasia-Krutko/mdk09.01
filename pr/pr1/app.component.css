@@ -1,0 +1,147 @@
+.app-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .app-header {
+    text-align: center;
+    padding: 2rem;
+    color: white;
+  }
+  
+  .app-header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 300;
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-top: 0.5rem;
+  }
+  
+  .app-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem 3rem;
+  }
+  
+  .demo-section {
+    background-color: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .demo-section h2 {
+    color: #2c3e50;
+    margin-top: 0;
+    text-align: center;
+  }
+  
+  .demo-description {
+    text-align: center;
+    color: #7f8c8d;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+  
+  .examples-section {
+    background-color: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .examples-section h2 {
+    color: #2c3e50;
+    text-align: center;
+    margin-top: 0;
+  }
+  
+  .counters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  
+  .counter-example {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  }
+  
+  .counter-example h3 {
+    color: #3498db;
+    text-align: center;
+    margin-top: 0;
+  }
+  
+  .instructions {
+    background-color: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+  
+  .instructions h2 {
+    color: #2c3e50;
+    text-align: center;
+    margin-top: 0;
+  }
+  
+  .instructions ul {
+    list-style-type: none;
+    padding: 0;
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+  }
+  
+  .instructions li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eee;
+    color: #2c3e50;
+  }
+  
+  .instructions li:last-child {
+    border-bottom: none;
+  }
+  
+  .instructions strong {
+    color: #3498db;
+  }
+  
+  .app-footer {
+    text-align: center;
+    padding: 2rem;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.2);
+    margin-top: 2rem;
+  }
+  
+  .app-footer p {
+    margin: 0.5rem 0;
+    opacity: 0.9;
+  }
+  
+  /* Адаптивность */
+  @media (max-width: 768px) {
+    .app-header h1 {
+      font-size: 2rem;
+    }
+    
+    .counters-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .demo-section, .examples-section, .instructions {
+      padding: 1.5rem;
+    }
+  }
